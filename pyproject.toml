@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ff7-rebirth-piano-tools"
+version = "0.1.0"
+description = "Real-time vision assistant for the FF7 Rebirth piano minigame"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+  "keyboard==0.13.5",
+  "mss==10.1.0",
+  "numpy==2.4.2",
+  "opencv-python==4.13.0.92",
+  "pynput==1.8.1",
+  "vgamepad==0.1.0",
+]
+
+[project.scripts]
+ff7-piano = "ff7_piano.__main__:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

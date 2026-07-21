@@ -1,0 +1,66 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Python: Create venv",
+      "type": "process",
+      "command": "py",
+      "args": [
+        "-3.12",
+        "-m",
+        "venv",
+        "${workspaceFolder}\\venv"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Python: Upgrade pip",
+      "type": "process",
+      "command": "${workspaceFolder}\\venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "-U",
+        "pip"
+      ],
+      "problemMatcher": [],
+      "dependsOn": "Python: Create venv"
+    },
+    {
+      "label": "Python: Install project",
+      "type": "process",
+      "command": "${workspaceFolder}\\venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "."
+      ],
+      "problemMatcher": [],
+      "dependsOn": "Python: Upgrade pip"
+    },
+    {
+      "label": "FF7 Piano: Vision",
+      "type": "process",
+      "command": "${workspaceFolder}\\venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "ff7_piano",
+        "vision"
+      ],
+      "problemMatcher": [],
+      "dependsOn": "Python: Install project"
+    },
+    {
+      "label": "FF7 Piano: Setup env",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Python: Create venv",
+        "Python: Upgrade pip",
+        "Python: Install project"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
